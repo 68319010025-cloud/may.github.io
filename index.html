@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Front-End Development Slider</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .slider{
+      width:1000px;
+      height:300px;
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .slides{
+      display:flex;
+      width:300%;
+      height:100%;
+      transition:0.8s;
+    }
+
+    .slide{
+      width:1000px;
+      height:300px;
+      position:relative;
+      color:white;
+      display:flex;
+      align-items:center;
+      padding:40px;
+    }
+
+    .content{
+      z-index:2;
+      max-width:500px;
+    }
+
+    .content h1{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .content p{
+      font-size:18px;
+      line-height:1.6;
+      opacity:0.9;
+    }
+
+    /* Slide 1 */
+    .slide1{
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
+    }
+
+    .code-box{
+      position:absolute;
+      right:50px;
+      width:320px;
+      height:200px;
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:15px;
+      padding:20px;
+      backdrop-filter:blur(5px);
+    }
+
+    .line{
+      height:12px;
+      background:white;
+      margin-bottom:12px;
+      border-radius:10px;
+      opacity:0.7;
+    }
+
+    .line:nth-child(1){ width:80%; }
+    .line:nth-child(2){ width:60%; }
+    .line:nth-child(3){ width:90%; }
+    .line:nth-child(4){ width:50%; }
+    .line:nth-child(5){ width:70%; }
+
+    /* Slide 2 */
+    .slide2{
+      background:linear-gradient(135deg,#7c3aed,#ec4899);
+    }
+
+    .tech-icons{
+      position:absolute;
+      right:60px;
+      display:flex;
+      gap:20px;
+    }
+
+    .icon{
+      width:80px;
+      height:80px;
+      background:rgba(255,255,255,0.15);
+      border-radius:20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      font-weight:bold;
+      backdrop-filter:blur(4px);
+      animation:float 3s infinite ease-in-out;
+    }
+
+    .icon:nth-child(2){
+      animation-delay:0.5s;
+    }
+
+    .icon:nth-child(3){
+      animation-delay:1s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    /* Slide 3 */
+    .slide3{
+      background:linear-gradient(135deg,#0f766e,#22c55e);
+    }
+
+    .browser{
+      position:absolute;
+      right:50px;
+      width:340px;
+      height:210px;
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .browser-top{
+      height:40px;
+      background:#e5e7eb;
+      display:flex;
+      align-items:center;
+      padding:0 15px;
+      gap:8px;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+
+    .red{ background:#ef4444; }
+    .yellow{ background:#facc15; }
+    .green{ background:#22c55e; }
+
+    .browser-content{
+      padding:20px;
+    }
+
+    .card{
+      background:#dbeafe;
+      height:40px;
+      border-radius:10px;
+      margin-bottom:15px;
+    }
+
+    .card:nth-child(2){
+      background:#bfdbfe;
+      width:80%;
+    }
+
+    .card:nth-child(3){
+      background:#93c5fd;
+      width:60%;
+    }
+
+    /* Navigation */
+    .nav{
+      position:absolute;
+      bottom:15px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:10px;
+      z-index:10;
+    }
+
+    .dot-nav{
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.5);
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .dot-nav.active{
+      background:white;
+      transform:scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider">
+
+    <div class="slides" id="slides">
+
+      <!-- Slide 1 -->
+      <div class="slide slide1">
+        <div class="content">
+          <h1>Front-End Development</h1>
+          <p>
+            เรียนรู้การพัฒนาเว็บไซต์สมัยใหม่ด้วย HTML, CSS และ JavaScript
+            เพื่อสร้างเว็บไซต์ที่สวยงามและตอบสนองผู้ใช้งานได้ดี
+          </p>
+        </div>
+
+        <div class="code-box">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide slide2">
+        <div class="content">
+          <h1>Modern UI Technology</h1>
+          <p>
+            พัฒนา User Interface ด้วยเทคโนโลยี Front-End ยอดนิยม
+            พร้อมสร้าง Responsive Design และ Interactive Website
+          </p>
+        </div>
+
+        <div class="tech-icons">
+          <div class="icon">HTML</div>
+          <div class="icon">CSS</div>
+          <div class="icon">JS</div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide slide3">
+        <div class="content">
+          <h1>Creative Web Design</h1>
+          <p>
+            ออกแบบเว็บไซต์ให้ทันสมัย รองรับทุกอุปกรณ์
+            และเพิ่มประสบการณ์ใช้งานที่น่าสนใจด้วย Front-End Technology
+          </p>
+        </div>
+
+        <div class="browser">
+          <div class="browser-top">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+          </div>
+
+          <div class="browser-content">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <div class="dot-nav active" onclick="showSlide(0)"></div>
+      <div class="dot-nav" onclick="showSlide(1)"></div>
+      <div class="dot-nav" onclick="showSlide(2)"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.dot-nav');
+
+    let current = 0;
+
+    function showSlide(index){
+      current = index;
+      slides.style.transform = `translateX(-${index * 1000}px)`;
+
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+
+    // Auto Slide
+    setInterval(() => {
+      current++;
+      if(current > 2){
+        current = 0;
+      }
+      showSlide(current);
+    }, 4000);
+  </script>
+
+</body>
+</html>
